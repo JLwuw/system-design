@@ -13,7 +13,15 @@ name: ReservaU, ejercicio 1
 # TODO 1: cuando corre. En cada push y en cada pull request, solo si cambio
 # algo de la carpeta del laboratorio o este mismo archivo.
 on:
-  workflow_dispatch:
+  push:
+    paths:
+      - 'laboratorios/semana-15-sesion-01/**'
+      - '.github/workflows/ejercicio1_ci.yml'
+
+    pull_request:
+      paths:
+      - 'laboratorios/semana-15-sesion-01/**'
+      - '.github/workflows/ejercicio1_ci.yml'
 
 jobs:
   pruebas:
@@ -27,6 +35,10 @@ jobs:
 
       # TODO 2: instalar Python 3.12, la misma version del devcontainer.
       - name: Instalar Python
+        uses: actions/checkout@v4
+        with:
+          python-version: "3.12"
+          
         run: python3 --version
 
       - name: Instalar las dependencias del curso
