@@ -1,0 +1,32 @@
+# Ejercicio 2: el mismo pipeline, en dos etapas. Primero las pruebas rapidas;
+# la de punta a punta, solo si las rapidas pasaron.
+#
+#     cp laboratorios/semana-15-sesion-01/ejercicio2_ci.yml .github/workflows/
+#
+# Antes de hacer push, revisa tu archivo con:
+#
+#     python laboratorios/semana-15-sesion-01/comprobar_ci.py .github/workflows/ejercicio2_ci.yml
+name: ReservaU, ejercicio 2
+
+# TODO 1: cuando corre (igual que en el Ejercicio 1, con el nombre de este archivo).
+on:
+  workflow_dispatch:
+
+jobs:
+  rapidas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: laboratorios/semana-15-sesion-01
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r ../../requirements.txt
+      # TODO 2: correr todas las pruebas menos la de punta a punta.
+      - name: Pruebas unitarias y de integracion
+        run: pytest -v
+
+  # TODO 3: una segunda etapa, punta_a_punta, que corre solo si rapidas
+  # termino bien, con los mismos pasos y solo la prueba de punta a punta.

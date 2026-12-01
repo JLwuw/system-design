@@ -1,0 +1,37 @@
+# Ejercicio 1: integracion continua para ReservaU.
+#
+# GitHub solo lee los workflows de .github/workflows/ en la raiz del
+# repositorio. Copia este archivo ahi antes de resolverlo:
+#
+#     mkdir -p .github/workflows
+#     cp laboratorios/semana-15-sesion-01/ejercicio1_ci.yml .github/workflows/
+#
+# En tu fork, GitHub Actions viene apagado: activalo una vez en la pestana
+# Actions ("I understand my workflows, go ahead and enable them").
+name: ReservaU, ejercicio 1
+
+# TODO 1: cuando corre. En cada push y en cada pull request, solo si cambio
+# algo de la carpeta del laboratorio o este mismo archivo.
+on:
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: laboratorios/semana-15-sesion-01
+    steps:
+      - name: Bajar el codigo del commit
+        uses: actions/checkout@v4
+
+      # TODO 2: instalar Python 3.12, la misma version del devcontainer.
+      - name: Instalar Python
+        run: python3 --version
+
+      - name: Instalar las dependencias del curso
+        run: pip install -r ../../requirements.txt
+
+      # TODO 3: correr las pruebas de ReservaU, con -v para ver cada una.
+      - name: Correr las pruebas
+        run: echo "Aqui van las pruebas"
