@@ -10,16 +10,14 @@
 # Actions ("I understand my workflows, go ahead and enable them").
 name: ReservaU, ejercicio 1
 
-# TODO 1: cuando corre. En cada push y en cada pull request, solo si cambio
-# algo de la carpeta del laboratorio o este mismo archivo.
+# Corre al cambiar el laboratorio o este mismo workflow en push o pull request.
 on:
   push:
     paths:
       - 'laboratorios/semana-15-sesion-01/**'
       - '.github/workflows/ejercicio1_ci.yml'
-
-    pull_request:
-      paths:
+  pull_request:
+    paths:
       - 'laboratorios/semana-15-sesion-01/**'
       - '.github/workflows/ejercicio1_ci.yml'
 
@@ -33,17 +31,13 @@ jobs:
       - name: Bajar el codigo del commit
         uses: actions/checkout@v4
 
-      # TODO 2: instalar Python 3.12, la misma version del devcontainer.
       - name: Instalar Python
-        uses: actions/checkout@v4
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          
-        run: python3 --version
 
       - name: Instalar las dependencias del curso
         run: pip install -r ../../requirements.txt
 
-      # TODO 3: correr las pruebas de ReservaU, con -v para ver cada una.
       - name: Correr las pruebas
-        run: echo "Aqui van las pruebas"
+        run: pytest -v
